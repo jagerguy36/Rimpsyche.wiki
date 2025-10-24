@@ -1,4 +1,4 @@
-#Trait Integration
+## Trait Integration
 
 **Rimpsyche** adjusts pawns' psyche values based on their traits and genes dynamically, without saving any permanent changes.
 This means you can add, adjust, or remove trait effects at any time, and these changes will immediately be applied to the psyche, even if the pawn was created before the update.
