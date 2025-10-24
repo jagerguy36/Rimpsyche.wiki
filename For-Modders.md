@@ -1,11 +1,11 @@
-## Trait Integration
+## [Trait Integration]
 
 **Rimpsyche** adjusts pawns' psyche values based on their traits and genes dynamically, without saving any permanent changes.
 This means you can add, adjust, or remove trait effects at any time, and these changes will immediately be applied to the psyche, even if the pawn was created before the update.
 
 This documentation is for modders who wish to integrate their own traits to adjust pawns' psyche values.
 
-### [Resources]
+### Resources
 
 * A list of personality facets and nodes with descriptions can be found [here](google sheet).
 * In the 'Trait' tab of the sheet, you can also see how vanilla traits modify personality nodes and facets.
