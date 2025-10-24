@@ -12,13 +12,13 @@ This documentation is for modders who wish to integrate their own traits to adju
 
 ## [Introduction]
 
-### **Nodes:**
+### **Nodes**
 
 Nodes are the actual values used to calculate a pawn's actions and reactions.
 Adjusting a node value is like targeting a specific point—it's precise and focused. Normally, you want to adjust nodes directly.
 Nodes have a base range of -1 to 1. I usually use increments of 0.5, but it's not always the case.
 
-### **Facets:**
+### **Facets**
 
 Facets are the building blocks that make up nodes. Different facets combine to form a node.
 Changing a facet value is like dropping a bomb—it impacts multiple personality nodes, even if you adjust just one facet. You should only adjust facets when you want to influence the overall tone of a pawn’s personality.
