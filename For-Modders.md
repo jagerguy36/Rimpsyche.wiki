@@ -7,7 +7,7 @@ This documentation is for modders who wish to integrate their own traits to adju
 
 ### Resources
 
-* A list of personality facets and nodes with descriptions can be found [here](google sheet).
+* A list of personality facets and nodes with descriptions can be found [here](https://docs.google.com/spreadsheets/d/1_-p5dK_3EAXu-g0_FUMbe6yIkB8BmALpyU0w5ZL3NYw/edit?usp=sharing).
 * In the 'Trait' tab of the sheet, you can also see how vanilla traits modify personality nodes and facets.
 
 ## [Introduction]
