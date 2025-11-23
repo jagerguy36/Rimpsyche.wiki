@@ -15,7 +15,7 @@ This documentation is for modders who wish to integrate their own traits to adju
 ### **Nodes**
 
 Nodes are the actual values used to calculate a pawn's actions and reactions.
-Adjusting a node value is like target shooting with a gun—it's precise and focused. Normally, you only want to adjust nodes directly.
+Adjusting a node value is like target shooting with a gun—it's precise and focused. Normally, you only want to adjust nodes with traits.
 Nodes have a base range of -1 to 1. I usually use increments of 0.5, but it's not always the case.
 
 ### **Facets**
