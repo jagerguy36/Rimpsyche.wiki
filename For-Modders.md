@@ -173,7 +173,7 @@ Avoid having your scopes or gates "straddle" 0. Instead, keep the scope or gate 
 ## Disposition Considerations
 
 If your trait also affects pawn stats, and if the personality it adjusts influences stats through the **Disposition** module, you should balance the trait's stat adjustments to ensure game balance.
-For more information on balancing, check the **'Stats'** tab in the [Disposition documentation](disposition document).
+For more information on balancing, check the **'Stats'** tab in the [Disposition documentation](https://docs.google.com/spreadsheets/d/1ytHym94kgx3xUrfnfQne9at1tVXu-EqIXwlaSpmAumo/edit?usp=sharing).
 
 
 
