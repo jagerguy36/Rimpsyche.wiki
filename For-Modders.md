@@ -1,4 +1,4 @@
-## [Trait Integration]
+## [Trait and Gene Integration]
 
 **Rimpsyche** adjusts pawns' psyche values based on their traits and genes dynamically, without saving any permanent changes.
 This means you can add, adjust, or remove trait effects at any time, and these changes will immediately be applied to the psyche, even if the pawn was created before the update.
@@ -42,7 +42,9 @@ aggregatedCenter = Max(all_positiveCenterOffsets) + Min(all_negativeCenterOffset
 aggregatedRange = Min(all_ranges)
 ```
 
-## [Scope Data]
+## [Adjusting Nodes]
+
+### [Scope Data]
 
 The effect of a trait on a personality node is defined in the `<scope>` section of the node's `PersonalityDef`.
 Below is an example of the `<scope>` data for **Rimpsyche_Organization**:
@@ -63,7 +65,6 @@ Below is an example of the `<scope>` data for **Rimpsyche_Organization**:
   </li>
 </scopes>
 ```
-
 `<scopes>` is a list of traits that affect a personality node.
 Each data point in the list consists of the following elements:
 
@@ -82,7 +83,7 @@ We are influencing the **Organization** personality node with the trait `Neuroti
 
 In conclusion, the **"Neurotic"** trait will scope the pawn's **Organization** personality node to a range of 0 to 1, based on the values above.
 
-## [Scope Patch]
+### [Scope Patch]
 
 You can patch and add the necessary data to the `<scopes>` section to make your trait affect personality nodes.
 Below is an example patch from the **"Bad People"** mod. This operation adds the trait **BadPeople_Evil** as a scoping trait to **Rimpsyche_Compassion** with a range of -1 to 0:
@@ -114,6 +115,53 @@ Below is an example patch from the **"Bad People"** mod. This operation adds the
   </nomatch>
 </Operation>
 ```
+
+## [Adjusting Facets]
+
+### [Trait Gate Data]
+
+The effect of a trait on a personality node is not exposed to xml and requires assembly to work.
+The Gate data is stored in `RimpsycheDatabase.TraitGateDatabase`. You can register your own trait gate using the `RimpsycheDatabase.RegisterTraitGate` method.
+```cs
+RegisterTraitGate(new Pair<string, int>("Psychopath", 0), new List<FacetGate>
+{
+    new(Facet.Compassion, -45f, 5f, 5),
+    new(Facet.Humbleness, -25f, 25f, 5),
+    new(Facet.Integrity, -45f, 5f, 5),
+    new(Facet.Volatility, -45f, 5f, 5),
+    new(Facet.Pessimism, -25f, 25f),
+    new(Facet.Insecurity, -25f, 25f)
+});
+```
+
+The arguments for FacetGate is as below
+
+
+```cs
+FacetGate(Facet facet, float centerOffset, float range, int rank = 0)
+```
+
+`centerOffset` and `range` is the same with scope.
+FacetGate with higher `rank` will override the lower one.
+
+
+### [Gene Gate Data]
+
+Similarly, you can assign facet gates to genes.
+The Gate data is stored in `RimpsycheDatabase.GeneGateDatabase`. You can register your own trait gate using the `RimpsycheDatabase.RegisterGeneGate` method.
+```cs
+RegisterGeneGate("Learning_Slow", new List<FacetGate>
+{
+    new(Facet.Intellect, -25f, 25f)
+});
+```
+FacetGate with higher `rank` overrides the lower one. This ranked is shared between TraitGate and GeneGate. So you can override GeneGates with TraitGates or vice versa.
+
+
+### [Target Method]
+You may add the TraitGates and GeneGates on the game startup.
+If you would like to make sure the timing of the addition stays the same as Rimpyche gate addition, you can simply postfix `RimpsycheDatabase.ModCompat()` method to run the function that registers gates.
+
 
 ## [Warnings]
 
