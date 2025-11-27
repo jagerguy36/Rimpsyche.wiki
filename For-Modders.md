@@ -1,4 +1,4 @@
-## [Trait and Gene Integration]
+# [Trait and Gene Integration]
 
 **Rimpsyche** adjusts pawns' psyche values based on their traits and genes dynamically, without saving any permanent changes.
 This means you can add, adjust, or remove trait effects at any time, and these changes will immediately be applied to the psyche, even if the pawn was created before the update.
@@ -10,7 +10,7 @@ This documentation is for modders who wish to integrate their own traits to adju
 * A list of personality facets and nodes with descriptions can be found [here](https://docs.google.com/spreadsheets/d/1_-p5dK_3EAXu-g0_FUMbe6yIkB8BmALpyU0w5ZL3NYw/edit?usp=sharing).
 * In the 'Trait' tab of the sheet, you can also see how vanilla traits modify personality nodes and facets.
 
-## [Introduction]
+## Introduction
 
 ### **Nodes**
 
@@ -24,7 +24,7 @@ Facets are the building blocks that make up nodes. Different facets combine to f
 Changing a facet value is like dropping a bomb—it impacts multiple personality nodes, even if you adjust just one facet. You should only adjust facets when you want to influence the overall tone of a pawn’s personality.
 Facets have a base range of -50 to 50. I generally use increments of 50, but this can vary.
 
-## [Basic Info]
+## Basic Info
 
 Rimpsyche adjusts both personality nodes and facets by translating their values through a **"scope"** (for nodes) or a **"gate"** (for facets).
 
@@ -42,9 +42,9 @@ aggregatedCenter = Max(all_positiveCenterOffsets) + Min(all_negativeCenterOffset
 aggregatedRange = Min(all_ranges)
 ```
 
-## [Adjusting Nodes]
+## Adjusting Nodes
 
-### [Scope Data]
+### Scope Data
 
 The effect of a trait on a personality node is defined in the `<scope>` section of the node's `PersonalityDef`.
 Below is an example of the `<scope>` data for **Rimpsyche_Organization**:
@@ -83,7 +83,7 @@ We are influencing the **Organization** personality node with the trait `Neuroti
 
 In conclusion, the **"Neurotic"** trait will scope the pawn's **Organization** personality node to a range of 0 to 1, based on the values above.
 
-### [Scope Patch]
+### Scope Patch
 
 You can patch and add the necessary data to the `<scopes>` section to make your trait affect personality nodes.
 Below is an example patch from the **"Bad People"** mod. This operation adds the trait **BadPeople_Evil** as a scoping trait to **Rimpsyche_Compassion** with a range of -1 to 0:
@@ -116,9 +116,9 @@ Below is an example patch from the **"Bad People"** mod. This operation adds the
 </Operation>
 ```
 
-## [Adjusting Facets]
+## Adjusting Facets
 
-### [Trait Gate Data]
+### Trait Gate Data
 
 The effect of a trait on a personality node is not exposed to xml and requires assembly to work.
 The Gate data is stored in `RimpsycheDatabase.TraitGateDatabase`. You can register your own trait gate using the `RimpsycheDatabase.RegisterTraitGate` method.
@@ -145,7 +145,7 @@ FacetGate(Facet facet, float centerOffset, float range, int rank = 0)
 FacetGate with higher `rank` will override the lower one.
 
 
-### [Gene Gate Data]
+### Gene Gate Data
 
 Similarly, you can assign facet gates to genes.
 The Gate data is stored in `RimpsycheDatabase.GeneGateDatabase`. You can register your own trait gate using the `RimpsycheDatabase.RegisterGeneGate` method.
@@ -158,19 +158,57 @@ RegisterGeneGate("Learning_Slow", new List<FacetGate>
 FacetGate with higher `rank` overrides the lower one. This ranked is shared between TraitGate and GeneGate. So you can override GeneGates with TraitGates or vice versa.
 
 
-### [Target Method]
+### Target Method
 You may add the TraitGates and GeneGates on the game startup.
 If you would like to make sure the timing of the addition stays the same as Rimpyche gate addition, you can simply postfix `RimpsycheDatabase.ModCompat()` method to run the function that registers gates.
 
 
-## [Warnings]
+## Warnings
 
 Avoid having your scopes or gates "straddle" 0. Instead, keep the scope or gate entirely on the positive or negative side. This is important for the following reasons:
 
 1. **Personality behavior** changes based on the node's sign. Straddling both positive and negative ranges can lead to inconsistent behavior.
 2. When aggregating scopes and gates, Rimpsyche treats positive and negative **centerOffsets** separately, assuming their ranges are contained within one side.
 
-## [Disposition Considerations]
+## Disposition Considerations
 
 If your trait also affects pawn stats, and if the personality it adjusts influences stats through the **Disposition** module, you should balance the trait's stat adjustments to ensure game balance.
 For more information on balancing, check the **'Stats'** tab in the [Disposition documentation](disposition document).
+
+
+
+# [Interaction Hook]
+
+You can hook into conversation interaction to run additional functions based on the conversation result. You can use `InteractionHook` function to achieve this. All the information about a conversation is fed to the `InteractionHook` function.
+```cs
+public static void InteractionHook(Pawn initiator, Pawn recipient, Topic convoTopic, float alignment, float initOpinionOffset, float reciOpinionOffset)
+```
+
+Below is an example from the Intimacy integration code.
+
+```cs
+[HarmonyPatch(typeof(InteractionWorker_StartConversation), nameof(InteractionWorker_StartConversation.InteractionHook))]
+public class Intimacy_StartConversation_InteractionHookPatch
+{
+    private static void TryGainIntimacy(Pawn pawn, float amount)
+    {
+        (pawn.needs?.TryGetNeed<Need_Intimacy>())?.GainSocialIntimacy(amount);
+    }
+
+    public static bool Prefix(Pawn initiator, Pawn recipient, float initOpinionOffset, float reciOpinionOffset)
+    {
+        if (initOpinionOffset > 0)
+        {
+            TryGainIntimacy(initiator, 0.01f);
+        }
+        if (reciOpinionOffset > 0)
+        {
+            TryGainIntimacy(recipient, 0.01f);
+        }
+        return true;
+
+    }
+}
+```
+
+The code above hooks into `InteractionHook` code to apply `TryGainIntimacy` functino to `initiator` and `recipient` based on the opinion offset evaluated by the conversation. 
