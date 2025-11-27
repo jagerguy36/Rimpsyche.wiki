@@ -212,3 +212,51 @@ public class Intimacy_StartConversation_InteractionHookPatch
 ```
 
 The code above hooks into `InteractionHook` code to apply `TryGainIntimacy` functino to `initiator` and `recipient` based on the opinion offset evaluated by the conversation. 
+
+
+
+
+# [Saving and Loading Pawn psyche]
+
+This section is for modders who wish to retrieve and override pawn Psyche.
+
+## PsycheData
+
+**Rimpsyche** implements `PsycheData` class which contains all the necessary information to copy and paste a pawn's psyche.
+It includes:
+```
+15 Facet values
+InterestScore
+mKinsey
+orientaionCategory
+attraction
+sexdrive
+memories
+```
+`memories` is a general term for various pawn relationship memory used in SexualityTracker.
+
+Note that the data does not include Disposition's data. This means the pawn loaded will lose `Sense of Achievement` thoughts, refresh `Resilient Spirit` cooldown, etc.
+
+`PsycheData` inherits `IExposable` which means you can store this data in-game for use.
+
+## Utility functions
+
+To extract a pawn's psyche into `PsycheData` you should use `PsycheDataUtil.GetPsycheData` function.
+
+```cs
+public static PsycheData GetPsycheData(Pawn pawn)
+```
+
+This function returns the full `PsycheData` of the argument pawn.
+
+In order to inject `PsycheData` to a pawn, you should use `PsycheDataUtil.InjectPsycheData` function
+
+```cs
+public static void InjectPsycheData(Pawn pawn, PsycheData psyche, bool preserveMemory)
+```
+
+This functions injects the argument `PsycheData` to the argument pawn.
+
+If `preserveMemory` is set to `true`, it will inject the memories along other data. If it is `false`, it will only inject the data other than memories.
+
+You should only inject memories if the source pawn and the target pawn is in the same game, as the memories includes other pawns' thingIDNumber. Injecting memories into a pawn across games will have unexpected consequences. 
