@@ -123,6 +123,22 @@ Below is an example patch from the **"Bad People"** mod. This operation adds the
 The effect of a trait on a personality node is not exposed to xml and requires assembly to work.
 The Gate data is stored in `RimpsycheDatabase.TraitGateDatabase`. You can register your own trait gate using the `RimpsycheDatabase.RegisterTraitGate` method.
 ```cs
+RegisterTraitGate(Pair<string, int> traitPair, List<FacetGate> gate)
+```
+
+The traitPair denotes the trait's defname and its degree. For single degree traits, you can input 0.
+The arguments for FacetGate is as below
+
+```cs
+FacetGate(Facet facet, float centerOffset, float range, int rank = 0)
+```
+
+`centerOffset` and `range` is the same with scope.
+
+FacetGate with higher `rank` will override the lower one.
+
+#### Example Usage
+```cs
 RegisterTraitGate(new Pair<string, int>("Psychopath", 0), new List<FacetGate>
 {
     new(Facet.Compassion, -45f, 5f, 5),
@@ -134,21 +150,21 @@ RegisterTraitGate(new Pair<string, int>("Psychopath", 0), new List<FacetGate>
 });
 ```
 
-The arguments for FacetGate is as below
 
-
-```cs
-FacetGate(Facet facet, float centerOffset, float range, int rank = 0)
-```
-
-`centerOffset` and `range` is the same with scope.
-FacetGate with higher `rank` will override the lower one.
 
 
 ### Gene Gate Data
 
 Similarly, you can assign facet gates to genes.
 The Gate data is stored in `RimpsycheDatabase.GeneGateDatabase`. You can register your own trait gate using the `RimpsycheDatabase.RegisterGeneGate` method.
+
+```cs
+RegisterGeneGate(string defName, List<FacetGate> gate)
+```
+
+The defName denotes the gene's defname. The gate is the same for RegisterTraitGate
+
+#### Example Usage
 ```cs
 RegisterGeneGate("Learning_Slow", new List<FacetGate>
 {
