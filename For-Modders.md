@@ -22,7 +22,7 @@ Nodes have a base range of -1 to 1. I usually use increments of 0.5, but it's no
 
 Facets are the building blocks that make up nodes. Different facets combine to form a node.
 Changing a facet value is like dropping a bomb—it impacts multiple personality nodes, even if you adjust just one facet. You should only adjust facets when you want to influence the overall tone of a pawn’s personality.
-Facets have a base range of -50 to 50. I generally use increments of 50, but this can vary.
+Facets have a base range of -50 to 50. I generally use increments of 25, but this can vary.
 
 ## Basic Info
 
@@ -90,9 +90,9 @@ Below is an example patch from the **"Bad People"** mod. This operation adds the
 
 ```xml
 <Operation Class="PatchOperationConditional">
-  <xpath>*/Maux36.RimPsyche.PersonalityDef[defName = "Rimpsyche_Compassion"]/scopes</xpath>
+  <xpath>Defs/Maux36.RimPsyche.PersonalityDef[defName = "Rimpsyche_Compassion"]/scopes</xpath>
   <match Class="PatchOperationAdd">
-    <xpath>*/Maux36.RimPsyche.PersonalityDef[defName = "Rimpsyche_Compassion"]/scopes</xpath>
+    <xpath>Defs/Maux36.RimPsyche.PersonalityDef[defName = "Rimpsyche_Compassion"]/scopes</xpath>
     <value>
       <li>
         <traitDefname>BadPeople_Evil</traitDefname>
@@ -102,7 +102,7 @@ Below is an example patch from the **"Bad People"** mod. This operation adds the
     </value>
   </match>
   <nomatch Class="PatchOperationAdd">
-    <xpath>*/Maux36.RimPsyche.PersonalityDef[defName = "Rimpsyche_Compassion"]</xpath>
+    <xpath>Defs/Maux36.RimPsyche.PersonalityDef[defName = "Rimpsyche_Compassion"]</xpath>
     <value>
       <scopes>
         <li>
@@ -172,12 +172,6 @@ RegisterGeneGate("Learning_Slow", new List<FacetGate>
 });
 ```
 FacetGate with higher `rank` overrides the lower one. This ranked is shared between TraitGate and GeneGate. So you can override GeneGates with TraitGates or vice versa.
-
-
-### Target Method
-You may add the TraitGates and GeneGates on the game startup.
-If you would like to make sure the timing of the addition stays the same as Rimpyche gate addition, you can simply postfix `RimpsycheDatabase.ModCompat()` method to run the function that registers gates.
-
 
 ## Warnings
 
