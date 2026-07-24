@@ -120,7 +120,7 @@ Below is an example patch from the **"Bad People"** mod. This operation adds the
 
 ### Trait Gate Data
 
-The effect of a trait on a personality node is not exposed to xml and requires assembly to work.
+The effect of a trait on a facet is not exposed to xml and requires assembly to work.
 The Gate data is stored in `RimpsycheDatabase.TraitGateDatabase`. You can register your own trait gate using the `RimpsycheDatabase.RegisterTraitGate` method.
 ```cs
 RegisterTraitGate(Pair<string, int> traitPair, List<FacetGate> gate)
