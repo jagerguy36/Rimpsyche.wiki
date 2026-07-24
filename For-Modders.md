@@ -259,7 +259,7 @@ public static PsycheData GetPsycheData(Pawn pawn)
 
 This function returns the full `PsycheData` of the argument pawn.
 
-In order to inject `PsycheData` to a pawn, you should use `PsycheDataUtil.InjectPsycheData` function
+In order to inject `PsycheData` to a pawn, you should use `PsycheDataUtil.InjectPsycheData` function.
 
 ```cs
 public static void InjectPsycheData(Pawn pawn, PsycheData psyche, bool preserveMemory)
@@ -269,4 +269,22 @@ This functions injects the argument `PsycheData` to the argument pawn.
 
 If `preserveMemory` is set to `true`, it will inject the memories along other data. If it is `false`, it will only inject the data other than memories.
 
-You should only inject memories if the source pawn and the target pawn is in the same game, as the memories includes other pawns' thingIDNumber. Injecting memories into a pawn across games will have unexpected consequences. 
+You should only inject memories if the source pawn and the target pawn is in the same game, as the memories includes other pawns' thingIDNumber. Injecting memories into a pawn across games will have unexpected consequences.
+
+If you are working without referencing Rimpsyche library directly and would like to avoid referencing the `PsycheData` data type, you can also use harmony to call the below function.
+
+
+```cs
+public static string GetSerializedStringPsycheData(Pawn pawn, bool preserveMemory = false)
+```
+
+This functions returns the serialized `PsycheData`. The serialization uses delimiter `|`, `:`, '=`, `,`, `;`.
+
+The serialized data can be deserialized into `PsycheData` using `DeserializeStringPsycheData`, or injected to pawns directly using `InjectSerializedStringPsycheData`.
+
+```cs
+public static PsycheData DeserializeStringPsycheData(string dataString)
+```
+
+
+
