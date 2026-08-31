@@ -262,7 +262,7 @@ This function returns the full `PsycheData` of the argument pawn.
 In order to inject `PsycheData` to a pawn, you should use `PsycheDataUtil.InjectPsycheData` function.
 
 ```cs
-public static void InjectPsycheData(Pawn pawn, PsycheData psyche, bool preserveMemory)
+public static void InjectPsycheData(Pawn pawn, PsycheData psyche, bool preserveMemory, bool randomizeSexualityIfUndefined)
 ```
 
 This functions injects the argument `PsycheData` to the argument pawn.
@@ -273,17 +273,22 @@ You should only inject memories if the source pawn and the target pawn is in the
 
 If you are working without referencing Rimpsyche library directly and would like to avoid referencing the `PsycheData` data type, you can also use harmony to call the below function.
 
+If `randomizeSexualityIfUndefined` is set to `true`, and the PsycheData you are trying to inject has undefined sexuality data (whether from being extracted from child pawn or without Sexuality module active), the sexuality of the pawn will be randomized upon injection if Sexuality module is active. If it is set to `false`, the sexualkty of the pawn will follow the trait, which can ve useful when you have another spurce of truth for pawn sexuality.
 
 ```cs
 public static string GetSerializedStringPsycheData(Pawn pawn, bool preserveMemory = false)
 ```
 
-This functions returns the serialized `PsycheData`. The serialization uses delimiter `|`, `:`, '=`, `,`, `;`.
+This functions returns the serialized `PsycheData`. The serialization uses delimiter `|`, `:`, `=`, `,`, `;`.
 
 The serialized data can be deserialized into `PsycheData` using `DeserializeStringPsycheData`, or injected to pawns directly using `InjectSerializedStringPsycheData`.
 
 ```cs
 public static PsycheData DeserializeStringPsycheData(string dataString)
+```
+
+```cs
+public static PsycheData InjectSerializedStringPsycheData(Pawn pawn, string dataString, bool preserveMemory, bool randomizeSexualityIfUndefined)
 ```
 
 
